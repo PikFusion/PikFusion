@@ -1,10 +1,33 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import App from './App';
+import { BrowserRouter } from 'react-router-dom';
+import App, { loaders } from './App';
 import './index.css';
 
-ReactDOM.createRoot(document.getElementById('root')!).render(
+const path = window.location.pathname.replace(/\/+$/, '') || '/';
+const pageLoader: Record<string, () => Promise<unknown>> = {
+  '/': loaders.home,
+  '/about': loaders.about,
+  '/services': loaders.services,
+  '/portfolio': loaders.portfolio,
+  '/contact': loaders.contact,
+  '/privacy-policy': loaders.privacy,
+  '/terms-and-conditions': loaders.terms,
+};
+const load = pageLoader[path] ?? (path.startsWith('/services/') ? loaders.service : loaders.notFound);
+
+const app = (
   <React.StrictMode>
-    <App />
+    <BrowserRouter>
+      <App />
+    </BrowserRouter>
   </React.StrictMode>
 );
+
+const root = document.getElementById('root')!;
+if (root.firstElementChild) {
+  // Pre-rendered page: the HTML is already visible, so fetch its code and then make it interactive.
+  load().finally(() => ReactDOM.hydrateRoot(root, app));
+} else {
+  ReactDOM.createRoot(root).render(app);
+}

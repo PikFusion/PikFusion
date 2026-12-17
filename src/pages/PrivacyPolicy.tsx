@@ -1,31 +1,29 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import Breadcrumbs from '../components/Breadcrumbs';
+import { company } from '../data/site';
 
 const PrivacyPolicy: React.FC = () => {
   const effectiveDate = 'September 20, 2026';
 
   return (
-    <div className="pt-32 pb-20 bg-gray-900 text-gray-300 min-h-screen">
-      <div className="container mx-auto px-4 md:px-8 max-w-5xl">
+    <div className="bg-white pb-section pt-8 text-slate">
+      <div className="wrap">
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-        >
+        <div>
 
           {/* Header */}
-          <div className="mb-12">
+          <div className="mb-16 max-w-4xl">
+              <Breadcrumbs path="/privacy-policy" />
 
-            <p className="text-purple-400 font-medium mb-3">
+            <p className="mb-3 mt-12 font-semibold text-orchid-deep">
               PikFusion Privacy & Data Protection
             </p>
 
-            <h1 className="text-4xl md:text-5xl font-bold text-white mb-6">
+            <h1 className="mb-6 text-h1 text-ink">
               Privacy Policy
             </h1>
 
-            <p className="text-lg text-gray-400 leading-relaxed mb-4">
+            <p className="mb-4 text-lead">
               This Privacy Policy explains how PikFusion Private Limited
               ("PikFusion", "we", "our", or "us") collects, uses, processes,
               and protects personal information when you visit our website,
@@ -35,7 +33,7 @@ const PrivacyPolicy: React.FC = () => {
             </p>
 
             <p>
-              <strong className="text-white">
+              <strong className="text-ink">
                 Effective Date:
               </strong>{' '}
               {effectiveDate}
@@ -43,12 +41,12 @@ const PrivacyPolicy: React.FC = () => {
 
           </div>
 
-          <div className="space-y-10 text-lg leading-relaxed">
+          <div className="legal max-w-3xl space-y-10">
 
             {/* 1 */}
             <section>
 
-              <h2 className="text-2xl font-semibold text-purple-400 mb-4">
+              <h2 className="text-ink">
                 1. Introduction
               </h2>
 
@@ -72,7 +70,7 @@ const PrivacyPolicy: React.FC = () => {
             {/* 2 */}
             <section>
 
-              <h2 className="text-2xl font-semibold text-purple-400 mb-4">
+              <h2 className="text-ink">
                 2. Information We Collect
               </h2>
 
@@ -82,11 +80,11 @@ const PrivacyPolicy: React.FC = () => {
                 interact with our website.
               </p>
 
-              <h3 className="text-xl font-semibold text-white mb-3">
+              <h3 className="text-ink">
                 Information You Provide
               </h3>
 
-              <ul className="list-disc pl-6 space-y-2 mb-6">
+              <ul>
                 <li>Name</li>
                 <li>Email address</li>
                 <li>Phone number, when provided</li>
@@ -101,7 +99,7 @@ const PrivacyPolicy: React.FC = () => {
                 </li>
               </ul>
 
-              <h3 className="text-xl font-semibold text-white mb-3">
+              <h3 className="text-ink">
                 Information Collected Automatically
               </h3>
 
@@ -111,7 +109,7 @@ const PrivacyPolicy: React.FC = () => {
                 device, cookie settings, and analytics configuration.
               </p>
 
-              <ul className="list-disc pl-6 space-y-2">
+              <ul>
                 <li>IP address</li>
                 <li>Browser type and version</li>
                 <li>Device type</li>
@@ -128,7 +126,7 @@ const PrivacyPolicy: React.FC = () => {
             {/* 3 */}
             <section>
 
-              <h2 className="text-2xl font-semibold text-purple-400 mb-4">
+              <h2 className="text-ink">
                 3. How We Use Your Information
               </h2>
 
@@ -137,7 +135,7 @@ const PrivacyPolicy: React.FC = () => {
                 purposes including:
               </p>
 
-              <ul className="list-disc pl-6 space-y-2">
+              <ul>
                 <li>
                   Responding to project enquiries and consultation requests
                 </li>
@@ -156,7 +154,7 @@ const PrivacyPolicy: React.FC = () => {
 
                 <li>
                   Delivering web development, SEO, software development,
-                  mobile application, CRM, SaaS, eCommerce, UI/UX, digital
+                  mobile application, CRM, SaaS, eCommerce, digital
                   marketing, and related technology services
                 </li>
 
@@ -192,7 +190,7 @@ const PrivacyPolicy: React.FC = () => {
             {/* 4 */}
             <section>
 
-              <h2 className="text-2xl font-semibold text-purple-400 mb-4">
+              <h2 className="text-ink">
                 4. Google Analytics and Google Tag Manager
               </h2>
 
@@ -223,7 +221,7 @@ const PrivacyPolicy: React.FC = () => {
             {/* 5 */}
             <section>
 
-              <h2 className="text-2xl font-semibold text-purple-400 mb-4">
+              <h2 className="text-ink">
                 5. Cookies and Similar Technologies
               </h2>
 
@@ -245,7 +243,7 @@ const PrivacyPolicy: React.FC = () => {
             {/* 6 */}
             <section>
 
-              <h2 className="text-2xl font-semibold text-purple-400 mb-4">
+              <h2 className="text-ink">
                 6. Contact Forms and Project Enquiries
               </h2>
 
@@ -274,7 +272,7 @@ const PrivacyPolicy: React.FC = () => {
             {/* 7 */}
             <section>
 
-              <h2 className="text-2xl font-semibold text-purple-400 mb-4">
+              <h2 className="text-ink">
                 7. Third-Party Service Providers
               </h2>
 
@@ -302,7 +300,7 @@ const PrivacyPolicy: React.FC = () => {
             {/* 8 */}
             <section>
 
-              <h2 className="text-2xl font-semibold text-purple-400 mb-4">
+              <h2 className="text-ink">
                 8. How We Share Information
               </h2>
 
@@ -312,7 +310,7 @@ const PrivacyPolicy: React.FC = () => {
                 including:
               </p>
 
-              <ul className="list-disc pl-6 space-y-2">
+              <ul>
                 <li>
                   With technology providers that support our website
                   and business operations
@@ -344,7 +342,7 @@ const PrivacyPolicy: React.FC = () => {
             {/* 9 */}
             <section>
 
-              <h2 className="text-2xl font-semibold text-purple-400 mb-4">
+              <h2 className="text-ink">
                 9. Data Retention
               </h2>
 
@@ -367,7 +365,7 @@ const PrivacyPolicy: React.FC = () => {
             {/* 10 */}
             <section>
 
-              <h2 className="text-2xl font-semibold text-purple-400 mb-4">
+              <h2 className="text-ink">
                 10. Data Security
               </h2>
 
@@ -390,7 +388,7 @@ const PrivacyPolicy: React.FC = () => {
             {/* 11 */}
             <section>
 
-              <h2 className="text-2xl font-semibold text-purple-400 mb-4">
+              <h2 className="text-ink">
                 11. International Data Processing
               </h2>
 
@@ -411,7 +409,7 @@ const PrivacyPolicy: React.FC = () => {
             {/* 12 */}
             <section>
 
-              <h2 className="text-2xl font-semibold text-purple-400 mb-4">
+              <h2 className="text-ink">
                 12. Your Privacy Rights
               </h2>
 
@@ -421,7 +419,7 @@ const PrivacyPolicy: React.FC = () => {
                 may include the ability to:
               </p>
 
-              <ul className="list-disc pl-6 space-y-2">
+              <ul>
                 <li>Request access to personal information</li>
                 <li>Request correction of inaccurate information</li>
                 <li>Request deletion of certain personal information</li>
@@ -441,7 +439,7 @@ const PrivacyPolicy: React.FC = () => {
             {/* 13 */}
             <section>
 
-              <h2 className="text-2xl font-semibold text-purple-400 mb-4">
+              <h2 className="text-ink">
                 13. Children's Privacy
               </h2>
 
@@ -463,7 +461,7 @@ const PrivacyPolicy: React.FC = () => {
             {/* 14 */}
             <section>
 
-              <h2 className="text-2xl font-semibold text-purple-400 mb-4">
+              <h2 className="text-ink">
                 14. External Websites
               </h2>
 
@@ -486,7 +484,7 @@ const PrivacyPolicy: React.FC = () => {
             {/* 15 */}
             <section>
 
-              <h2 className="text-2xl font-semibold text-purple-400 mb-4">
+              <h2 className="text-ink">
                 15. Changes to This Privacy Policy
               </h2>
 
@@ -506,7 +504,7 @@ const PrivacyPolicy: React.FC = () => {
             {/* 16 */}
             <section>
 
-              <h2 className="text-2xl font-semibold text-purple-400 mb-4">
+              <h2 className="text-ink">
                 16. Contact PikFusion
               </h2>
 
@@ -516,26 +514,24 @@ const PrivacyPolicy: React.FC = () => {
                 practices, you may contact us at:
               </p>
 
-              <div className="bg-gray-800/50 border border-purple-500/20 rounded-2xl p-6">
+              <div className="bg-mist p-6">
 
-                <p className="text-white font-semibold mb-3">
+                <p className="mb-3 font-semibold text-ink">
                   PIKFUSION PRIVATE LIMITED
+                </p>
+
+                <p className="mb-2">
+                  Address: {company.address.full}
                 </p>
 
                 <p>
                   Email:{' '}
                   <a
                     href="mailto:admin@pikfusion.com"
-                    className="text-purple-400 hover:text-pink-400 transition-colors"
+                    className="link text-ink"
                   >
                     admin@pikfusion.com
                   </a>
-                </p>
-
-                <p className="mt-2">
-                  Sy No 135/1, No 4 & 5, 4th Floor,
-                  Maruthi Industrial Estate, Rajapalya,
-                  Hoody, Bangalore, Karnataka – 560048, India
                 </p>
 
               </div>
@@ -544,7 +540,7 @@ const PrivacyPolicy: React.FC = () => {
 
           </div>
 
-        </motion.div>
+        </div>
 
       </div>
     </div>

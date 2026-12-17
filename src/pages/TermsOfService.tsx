@@ -1,51 +1,50 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
+import Breadcrumbs from '../components/Breadcrumbs';
+import { company } from '../data/site';
 
 const TermsOfService: React.FC = () => {
   const effectiveDate = 'September 20, 2026';
 
   return (
-    <div className="pt-32 pb-20 bg-gray-900 text-gray-300 min-h-screen">
-      <div className="container mx-auto px-4 md:px-8 max-w-5xl">
+    <div className="bg-white pb-section pt-8 text-slate">
+      <div className="wrap">
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-        >
+        <div>
 
           {/* Header */}
-          <div className="mb-12">
-            <p className="text-purple-400 font-medium mb-3">
+          <div className="mb-16 max-w-4xl">
+              <Breadcrumbs path="/terms-and-conditions" />
+            <p className="mb-3 mt-12 font-semibold text-orchid-deep">
               PikFusion Website & Service Terms
             </p>
 
-            <h1 className="text-4xl md:text-5xl font-bold text-white mb-6">
+            <h1 className="mb-6 text-h1 text-ink">
               Terms of Service
             </h1>
 
-            <p className="text-lg text-gray-400 leading-relaxed mb-4">
+            <p className="mb-4 text-lead">
               These Terms of Service govern your use of the PikFusion website
               and the professional digital services offered by PikFusion,
               including web development, SEO, software development, mobile
               applications, CRM solutions, SaaS development, eCommerce
-              development, UI/UX design, digital marketing, and business
+              development, digital marketing, and business
               automation services.
             </p>
 
             <p>
-              <strong className="text-white">
+              <strong className="text-ink">
                 Effective Date:
               </strong>{' '}
               {effectiveDate}
             </p>
           </div>
 
-          <div className="space-y-10 text-lg leading-relaxed">
+          <div className="legal max-w-3xl space-y-10">
 
             {/* 1 */}
             <section>
-              <h2 className="text-2xl font-semibold text-purple-400 mb-4">
+              <h2 className="text-ink">
                 1. Agreement to These Terms
               </h2>
 
@@ -69,7 +68,7 @@ const TermsOfService: React.FC = () => {
 
             {/* 2 */}
             <section>
-              <h2 className="text-2xl font-semibold text-purple-400 mb-4">
+              <h2 className="text-ink">
                 2. PikFusion Services
               </h2>
 
@@ -78,7 +77,7 @@ const TermsOfService: React.FC = () => {
                 and digital transformation services that may include:
               </p>
 
-              <ul className="list-disc pl-6 space-y-2">
+              <ul>
                 <li>Custom website development</li>
                 <li>Web application development</li>
                 <li>Custom software development</li>
@@ -89,7 +88,6 @@ const TermsOfService: React.FC = () => {
                 <li>CRM development and business systems</li>
                 <li>SaaS application development</li>
                 <li>eCommerce website development</li>
-                <li>UI/UX design</li>
                 <li>Business automation solutions</li>
                 <li>API and third-party system integrations</li>
                 <li>Website maintenance and technical support</li>
@@ -105,7 +103,7 @@ const TermsOfService: React.FC = () => {
 
             {/* 3 */}
             <section>
-              <h2 className="text-2xl font-semibold text-purple-400 mb-4">
+              <h2 className="text-ink">
                 3. Project Proposals and Scope of Work
               </h2>
 
@@ -126,7 +124,7 @@ const TermsOfService: React.FC = () => {
 
             {/* 4 */}
             <section>
-              <h2 className="text-2xl font-semibold text-purple-400 mb-4">
+              <h2 className="text-ink">
                 4. Client Responsibilities
               </h2>
 
@@ -136,7 +134,7 @@ const TermsOfService: React.FC = () => {
                 complete their project.
               </p>
 
-              <ul className="list-disc pl-6 space-y-2">
+              <ul>
                 <li>
                   Providing accurate project requirements and business
                   information
@@ -176,7 +174,7 @@ const TermsOfService: React.FC = () => {
 
             {/* 5 */}
             <section>
-              <h2 className="text-2xl font-semibold text-purple-400 mb-4">
+              <h2 className="text-ink">
                 5. Fees and Payment
               </h2>
 
@@ -203,7 +201,7 @@ const TermsOfService: React.FC = () => {
 
             {/* 6 */}
             <section>
-              <h2 className="text-2xl font-semibold text-purple-400 mb-4">
+              <h2 className="text-ink">
                 6. Project Timelines
               </h2>
 
@@ -224,7 +222,7 @@ const TermsOfService: React.FC = () => {
 
             {/* 7 */}
             <section>
-              <h2 className="text-2xl font-semibold text-purple-400 mb-4">
+              <h2 className="text-ink">
                 7. Revisions and Change Requests
               </h2>
 
@@ -243,7 +241,7 @@ const TermsOfService: React.FC = () => {
 
             {/* 8 */}
             <section>
-              <h2 className="text-2xl font-semibold text-purple-400 mb-4">
+              <h2 className="text-ink">
                 8. Intellectual Property
               </h2>
 
@@ -272,7 +270,7 @@ const TermsOfService: React.FC = () => {
 
             {/* 9 */}
             <section>
-              <h2 className="text-2xl font-semibold text-purple-400 mb-4">
+              <h2 className="text-ink">
                 9. Client-Provided Content
               </h2>
 
@@ -292,7 +290,7 @@ const TermsOfService: React.FC = () => {
 
             {/* 10 */}
             <section>
-              <h2 className="text-2xl font-semibold text-purple-400 mb-4">
+              <h2 className="text-ink">
                 10. Third-Party Services and Integrations
               </h2>
 
@@ -315,7 +313,7 @@ const TermsOfService: React.FC = () => {
 
             {/* 11 */}
             <section>
-              <h2 className="text-2xl font-semibold text-purple-400 mb-4">
+              <h2 className="text-ink">
                 11. Search Engine Optimization and Digital Marketing
               </h2>
 
@@ -341,7 +339,7 @@ const TermsOfService: React.FC = () => {
 
             {/* 12 */}
             <section>
-              <h2 className="text-2xl font-semibold text-purple-400 mb-4">
+              <h2 className="text-ink">
                 12. Website and Software Performance
               </h2>
 
@@ -357,7 +355,7 @@ const TermsOfService: React.FC = () => {
 
             {/* 13 */}
             <section>
-              <h2 className="text-2xl font-semibold text-purple-400 mb-4">
+              <h2 className="text-ink">
                 13. Confidentiality
               </h2>
 
@@ -377,7 +375,7 @@ const TermsOfService: React.FC = () => {
 
             {/* 14 */}
             <section>
-              <h2 className="text-2xl font-semibold text-purple-400 mb-4">
+              <h2 className="text-ink">
                 14. Portfolio and Project References
               </h2>
 
@@ -397,7 +395,7 @@ const TermsOfService: React.FC = () => {
 
             {/* 15 */}
             <section>
-              <h2 className="text-2xl font-semibold text-purple-400 mb-4">
+              <h2 className="text-ink">
                 15. Website Usage
               </h2>
 
@@ -406,7 +404,7 @@ const TermsOfService: React.FC = () => {
                 informational and business purposes. You must not:
               </p>
 
-              <ul className="list-disc pl-6 space-y-2">
+              <ul>
                 <li>
                   Attempt to gain unauthorized access to the website,
                   systems, servers, or accounts
@@ -434,7 +432,7 @@ const TermsOfService: React.FC = () => {
 
             {/* 16 */}
             <section>
-              <h2 className="text-2xl font-semibold text-purple-400 mb-4">
+              <h2 className="text-ink">
                 16. Disclaimer of Warranties
               </h2>
 
@@ -453,7 +451,7 @@ const TermsOfService: React.FC = () => {
 
             {/* 17 */}
             <section>
-              <h2 className="text-2xl font-semibold text-purple-400 mb-4">
+              <h2 className="text-ink">
                 17. Limitation of Liability
               </h2>
 
@@ -474,7 +472,7 @@ const TermsOfService: React.FC = () => {
 
             {/* 18 */}
             <section>
-              <h2 className="text-2xl font-semibold text-purple-400 mb-4">
+              <h2 className="text-ink">
                 18. Suspension or Termination of Services
               </h2>
 
@@ -494,7 +492,7 @@ const TermsOfService: React.FC = () => {
 
             {/* 19 */}
             <section>
-              <h2 className="text-2xl font-semibold text-purple-400 mb-4">
+              <h2 className="text-ink">
                 19. External Links
               </h2>
 
@@ -513,13 +511,14 @@ const TermsOfService: React.FC = () => {
 
             {/* 20 */}
             <section>
-              <h2 className="text-2xl font-semibold text-purple-400 mb-4">
+              <h2 className="text-ink">
                 20. Privacy
               </h2>
 
               <p>
                 Information collected through the PikFusion website is
-                handled in accordance with our Privacy Policy. Users should
+                handled in accordance with our{' '}
+                  <Link to="/privacy-policy" className="link text-ink">Privacy Policy</Link>. Users should
                 review the Privacy Policy to understand how personal
                 information may be collected, processed, and protected.
               </p>
@@ -527,7 +526,7 @@ const TermsOfService: React.FC = () => {
 
             {/* 21 */}
             <section>
-              <h2 className="text-2xl font-semibold text-purple-400 mb-4">
+              <h2 className="text-ink">
                 21. Governing Law and Disputes
               </h2>
 
@@ -548,7 +547,7 @@ const TermsOfService: React.FC = () => {
 
             {/* 22 */}
             <section>
-              <h2 className="text-2xl font-semibold text-purple-400 mb-4">
+              <h2 className="text-ink">
                 22. Changes to These Terms
               </h2>
 
@@ -566,7 +565,7 @@ const TermsOfService: React.FC = () => {
 
             {/* 23 */}
             <section>
-              <h2 className="text-2xl font-semibold text-purple-400 mb-4">
+              <h2 className="text-ink">
                 23. Contact PikFusion
               </h2>
 
@@ -576,26 +575,24 @@ const TermsOfService: React.FC = () => {
                 may contact us at:
               </p>
 
-              <div className="bg-gray-800/50 border border-purple-500/20 rounded-2xl p-6">
+              <div className="bg-mist p-6">
 
-                <p className="text-white font-semibold mb-3">
+                <p className="mb-3 font-semibold text-ink">
                   PIKFUSION PRIVATE LIMITED
+                </p>
+
+                <p className="mb-2">
+                  Address: {company.address.full}
                 </p>
 
                 <p>
                   Email:{' '}
                   <a
                     href="mailto:admin@pikfusion.com"
-                    className="text-purple-400 hover:text-pink-400 transition-colors"
+                    className="link text-ink"
                   >
                     admin@pikfusion.com
                   </a>
-                </p>
-
-                <p className="mt-2">
-                  Sy No 135/1, No 4 & 5, 4th Floor,
-                  Maruthi Industrial Estate, Rajapalya,
-                  Hoody, Bangalore, Karnataka – 560048, India
                 </p>
 
               </div>
@@ -603,7 +600,7 @@ const TermsOfService: React.FC = () => {
 
           </div>
 
-        </motion.div>
+        </div>
 
       </div>
     </div>

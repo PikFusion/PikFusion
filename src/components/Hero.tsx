@@ -188,7 +188,7 @@ const Hero: React.FC = () => {
           className="text-base md:text-lg text-gray-400 mb-10 max-w-4xl mx-auto leading-relaxed"
         >
           From custom website development and SEO services to mobile apps,
-          CRM solutions, SaaS platforms, eCommerce development, UI/UX design,
+          CRM solutions, SaaS platforms, eCommerce development,
           digital marketing, and business automation — we create technology
           solutions designed around your business goals.
         </motion.p>

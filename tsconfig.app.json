@@ -20,5 +20,11 @@
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src"]
+  "include": ["src"],
+  "exclude": [
+    "src/components/Hero.tsx",
+    "src/components/Services.tsx",
+    "src/pages/EcommerceKnowledge.tsx",
+    "src/pages/RestaurantKnowledge.tsx"
+  ]
 }

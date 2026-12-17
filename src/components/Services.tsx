@@ -1,7 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import {
-  Palette,
   Code,
   Smartphone,
   Globe,
@@ -179,25 +178,7 @@ const Services: React.FC = () => {
         'Android App Development',
         'iOS App Development',
         'Cross-Platform Applications',
-        'Mobile UI/UX Optimization'
-      ]
-    },
-
-    {
-      icon: (
-        <Palette className="w-8 h-8 text-white" />
-      ),
-
-      title: 'UI/UX Design',
-
-      description:
-        'User-focused UI/UX design services that combine modern visual design, intuitive navigation, responsive interfaces, and conversion-focused experiences for websites and digital products.',
-
-      features: [
-        'Website UI/UX Design',
-        'Mobile App UI/UX',
-        'Wireframes & Prototypes',
-        'Responsive Design Systems'
+        'Mobile App Optimization'
       ]
     },
 
@@ -362,7 +343,7 @@ const Services: React.FC = () => {
             className="text-xl text-gray-300 max-w-4xl mx-auto leading-relaxed"
           >
             PikFusion provides professional web development,
-            SEO, mobile app development, UI/UX design,
+            SEO, mobile app development,
             digital marketing, and branding services to help
             businesses build stronger digital experiences,
             improve online visibility, attract customers,
