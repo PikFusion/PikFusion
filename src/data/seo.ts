@@ -8,11 +8,11 @@ const page = (path: string, name: string, title: string, description: string, im
 
 /** Every indexable page. The sitemap, pre-renderer and document head all read from this list. */
 export const pages: PageMeta[] = [
-  page('/', 'Home', 'PikFusion | Technology, Healthcare & Outsourcing Services', 'PikFusion delivers IT services, medical coding, healthcare BPO, outsourcing and AI solutions that help organizations run efficiently and grow.'),
+  page('/', 'Home', 'PikFusion | Technology, Healthcare & Outsourcing Services', 'PikFusion provides IT services, medical coding, healthcare BPO, business outsourcing and AI and machine learning services for growing organizations.'),
   page('/about', 'About Us', 'About PikFusion | Your Digital Growth Partner', 'Meet PikFusion, a web development and digital solutions company building fast, scalable, secure products. Read about our approach and values.', 'about'),
-  page('/services', 'Services', 'Our Services: IT, Healthcare, Outsourcing & AI | PikFusion', 'Explore PikFusion services across five areas: IT services, medical coding, outsourcing, healthcare BPO, and artificial intelligence and machine learning.', 'it'),
+  page('/services', 'Services', 'Our Services: IT, Healthcare, Outsourcing & AI | PikFusion', 'Explore PikFusion services across five areas: IT services, medical coding, outsourcing, healthcare BPO, and artificial intelligence and machine learning.', 'services'),
+  page('/industries', 'Industries', 'Industries & Global Reach | PikFusion', 'See where PikFusion websites are live across 10+ countries and the industries we build for, from e-commerce and healthcare to education and hospitality.', 'services'),
   ...services.map((s) => page(s.path, s.name, s.title, s.description, s.image)),
-  page('/portfolio', 'Our Work', 'Web Development Portfolio & Projects | PikFusion', 'See websites and platforms built by PikFusion for e-commerce, healthcare, education, non-profit, technology, and food and beverage clients.', 'web'),
   page('/contact', 'Contact Us', 'Contact PikFusion | Discuss Your Project', 'Talk to PikFusion about your project. Send an enquiry, email admin@pikfusion.com or call our team Monday to Saturday to discuss your requirements.'),
   page('/privacy-policy', 'Privacy Policy', 'Privacy Policy | PikFusion', 'How PikFusion Private Limited collects, uses and protects personal information when you visit our website, contact our team or enquire about our services.'),
   page('/terms-and-conditions', 'Terms of Service', 'Terms of Service | PikFusion', 'The terms that govern use of the PikFusion website and our professional services, covering proposals, payment, intellectual property and liability.'),
@@ -37,7 +37,7 @@ export const structuredData = (path: string) => {
   const url = canonical(meta.path);
   const org = `${SITE_URL}/#organization`;
   const service = services.find((s) => s.path === meta.path);
-  const pageType = meta.path === '/about' ? 'AboutPage' : meta.path === '/contact' ? 'ContactPage' : ['/portfolio', '/services'].includes(meta.path) ? 'CollectionPage' : 'WebPage';
+  const pageType = meta.path === '/about' ? 'AboutPage' : meta.path === '/contact' ? 'ContactPage' : meta.path === '/services' ? 'CollectionPage' : 'WebPage';
 
   const graph: Record<string, unknown>[] = [
     {
@@ -46,7 +46,7 @@ export const structuredData = (path: string) => {
       name: company.name,
       legalName: company.legalName,
       url: `${SITE_URL}/`,
-      logo: `${SITE_URL}/circle.png`,
+      logo: `${SITE_URL}/logo.png`,
       email: company.emails[0],
       telephone: company.phones.map((p) => p.href.replace('tel:', '')),
       address: {
@@ -88,13 +88,13 @@ export const structuredData = (path: string) => {
       description: service.description,
       url,
       provider: { '@id': org },
-      ...(service.capabilities.items.length > 0 && {
-        hasOfferCatalog: {
-          '@type': 'OfferCatalog',
-          name: service.capabilities.h,
-          itemListElement: service.capabilities.items.map(([name, description]) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name, description } })),
-        },
-      }),
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: service.capabilities.h,
+        itemListElement: service.offerings
+          ? service.offerings.map((o) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: o.name, description: o.lead, url: `${url}#${o.id}` } }))
+          : service.capabilities.items.map(([name, description]) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name, description } })),
+      },
     });
     graph.push({
       '@type': 'FAQPage',

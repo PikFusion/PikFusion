@@ -8,8 +8,8 @@ export const corePages: Service[] = [
     description: 'Medical coding services for inpatient, outpatient and professional fee work: ICD-10-CM, ICD-10-PCS, CPT, HCPCS and HCC coding, audits and quality review.',
     h1: 'Medical coding services built on careful documentation',
     lead: 'Coding support for hospitals, clinics and practices that need consistent code assignment, a clear quality process and fewer charts waiting in the queue.',
-    image: 'coding', tone: 'pale', layout: 'columns',
-    alt: 'Rows of white index cards with tabs and one purple card raised above the rest',
+    image: 'coding',
+    alt: 'Clinician writing notes on a clipboard beside medical supplies',
     overview: {
       h: 'Turning the clinical record into accurate codes',
       p: [
@@ -100,8 +100,8 @@ export const corePages: Service[] = [
     description: 'Business process outsourcing services: customer support, back-office work, data processing, IT outsourcing, admin support and dedicated teams that scale.',
     h1: 'Outsourcing services that extend your own team',
     lead: 'Customer support, back-office, data and IT work carried out to your standards, with capacity you can raise or lower as demand changes.',
-    image: 'outsourcing', tone: 'pale', layout: 'split',
-    alt: 'Navy and purple blocks sliding into place beside a grid of white blocks',
+    image: 'outsourcing',
+    alt: 'Customer support specialist wearing a headset working at a computer',
     overview: {
       h: 'Give routine work a dependable home',
       p: [
@@ -181,8 +181,8 @@ export const corePages: Service[] = [
     description: 'Healthcare BPO services for providers: revenue cycle management, medical billing, claims, denials, eligibility, prior authorization and patient support.',
     h1: 'Healthcare BPO services for calmer operations',
     lead: 'Billing, claims, receivables and patient administration handled by a focused team, so clinical staff can give their attention to care.',
-    image: 'healthcare', tone: 'pale', layout: 'rows',
-    alt: 'Interlocking white cross-shaped tiles with one raised purple cross at the center',
+    image: 'healthcare',
+    alt: 'Healthcare staff member entering information into a computer at a clinic workstation',
     overview: {
       h: 'The administration behind every appointment',
       p: [
@@ -263,7 +263,7 @@ export const corePages: Service[] = [
       ['How do you protect patient data?', 'Data handling, access controls and regulatory obligations are reviewed and agreed in writing before any information is exchanged. Our website forms are for business enquiries only and must not be used to send patient details.'],
       ['Do you work inside our practice management system?', 'Where your system and policies allow it, working in your own platform keeps a single record. We confirm access and permissions during the assessment.'],
     ],
-    related: ['/services/medical-coding', '/services/outsourcing', '/services/it-services/custom-software-development'],
+    related: ['/services/medical-coding', '/services/outsourcing', '/services/it-services'],
     cta: { h: 'Take pressure off your billing and front desk', p: 'Describe your organization and the process that needs support. Please leave out any patient information.', button: 'Talk to our healthcare team' },
   },
   {
@@ -273,8 +273,8 @@ export const corePages: Service[] = [
     description: 'Artificial intelligence services for business: AI consulting, machine learning development, generative AI, AI agents, chatbots and predictive analytics.',
     h1: 'AI and machine learning for practical business problems',
     lead: 'Automation, prediction and assistants designed around a task that matters, tested on your own data and introduced with people in control.',
-    image: 'ai', tone: 'dark', layout: 'split',
-    alt: 'A field of small navy columns rising into a purple peak',
+    image: 'ai',
+    alt: 'Analyst studying a data dashboard on a wall screen while holding a tablet',
     overview: {
       h: 'Start with a decision or a task, then choose the model',
       p: [
@@ -347,7 +347,7 @@ export const corePages: Service[] = [
       ['Will our data be used to train public models?', 'That depends on the provider and contract chosen. We review those terms with you and can design around services or self-hosted models that do not use your data for training.'],
       ['How much does an AI project cost?', 'Cost depends on the use case, data preparation and integration. A limited proof of concept lets you test value before funding a full implementation.'],
     ],
-    related: ['/services/it-services/custom-software-development', '/services/it-services/cloud-devops', '/services/outsourcing'],
+    related: ['/services/it-services', '/services/outsourcing', '/services/healthcare-bpo'],
     cta: { h: 'Bring us one task worth automating', p: 'Explain what happens today, how often and who does it. We will tell you candidly whether AI is a good fit.', button: 'Discuss an AI use case' },
   },
 ];

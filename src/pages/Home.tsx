@@ -1,27 +1,26 @@
 import React from 'react';
 import HomeHero from '../components/HomeHero';
 import ServicesShowcase from '../components/ServicesShowcase';
-import Portfolio from '../components/Portfolio';
-import About from '../components/About';
+import { Intro, Strengths } from '../components/About';
+import TechStack from '../components/TechStack';
 import CallToAction from '../components/CallToAction';
-import Contact from '../components/Contact';
 
 const Home: React.FC = () => (
   <>
     <HomeHero />
+    <Intro />
     <ServicesShowcase
+      tone="mist"
       heading="Expertise That Drives Meaningful Transformation"
-      text="Five service areas, one company. Start with the part of your operation that needs attention and bring in the others as you need them."
+      text="Five service areas under one company. Start with the part of your operation that needs attention and add others as your needs grow."
     />
-    <Portfolio />
-    <About />
+    <TechStack />
+    <Strengths tone="white" />
     <CallToAction
       heading="Let's Build What's Next, Together."
       text="Discover how PikFusion's technology, healthcare and outsourcing services can support your organization's evolving needs."
       button="Talk to Our Team"
-      to="#contact"
     />
-    <Contact />
   </>
 );
 

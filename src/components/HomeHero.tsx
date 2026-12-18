@@ -1,32 +1,40 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import Button from './ui/Button';
-import Picture from './ui/Picture';
+import HubDiagram from './HubDiagram';
+import { primaryServices } from '../data/site';
 
 const HomeHero: React.FC = () => (
-  <section className="on-dark relative isolate flex min-h-[min(46rem,calc(100svh-5rem))] flex-col overflow-hidden bg-ink text-white lg:min-h-[min(58rem,calc(100svh-5rem))] lg:justify-end">
-    <div className="relative -z-10 h-[31svh] min-h-[13rem] lg:absolute lg:inset-0 lg:h-auto">
-      <Picture
-        wide
-        priority
-        name="hero"
-        alt="The PikFusion P and F monogram as two large navy and purple sculpted forms"
-        sizes="(min-width: 1024px) 100vw, 180vw"
-        className="h-full w-full object-cover object-[82%_40%] lg:object-right"
-      />
-      <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink to-transparent lg:hidden" />
-      <div className="absolute inset-y-0 left-0 hidden w-3/5 bg-gradient-to-r from-ink via-ink/70 to-transparent lg:block" />
-    </div>
-    <div className="wrap pb-14 pt-6 lg:pb-20 lg:pt-32">
-      <h1 className="enter max-w-[13ch] text-display">Transforming Businesses. Empowering the Future.</h1>
-      <p className="enter enter-2 mt-7 max-w-[33rem] text-lead text-slate-light">
-        PikFusion brings together technology, healthcare expertise, intelligent automation and scalable outsourcing
-        services to help organizations operate efficiently, innovate confidently and achieve sustainable growth.
-      </p>
-      <div className="mt-9 flex flex-wrap items-center gap-x-9 gap-y-5">
-        <Button to="/services">Explore Our Services</Button>
-        <a href="#contact" className="link py-2">Connect With Us</a>
+  <section className="bg-mist">
+    <div className="wrap grid items-center gap-x-14 gap-y-10 pb-12 pt-12 lg:grid-cols-12 lg:pb-16 lg:pt-20">
+      <div className="lg:col-span-6">
+        <h1 className="enter max-w-[14ch] text-display">Technology. Expertise. Transformation.</h1>
+        <p className="enter enter-2 mt-6 max-w-[34rem] text-lead text-slate">
+          Empowering businesses through innovative technology, healthcare expertise, intelligent automation and scalable
+          outsourcing solutions.
+        </p>
+        <div className="enter enter-3 mt-8 flex flex-wrap gap-3">
+          <Button to="/services">Explore Our Services</Button>
+          <Button to="/contact" variant="outline">Let&rsquo;s Connect</Button>
+        </div>
+      </div>
+      <div className="enter enter-2 lg:col-span-6">
+        <HubDiagram />
       </div>
     </div>
+
+    <nav aria-label="Our services" className="border-t border-line bg-white">
+      <ul className="wrap grid sm:grid-cols-2 lg:grid-cols-5">
+        {primaryServices.map((service, i) => (
+          <li key={service.path} className={`border-line ${i > 0 ? 'border-t sm:border-t-0' : ''} ${i % 2 === 1 ? 'sm:border-l lg:border-l' : ''} ${i > 1 ? 'sm:border-t lg:border-t-0' : ''} ${i > 0 ? 'lg:border-l' : ''}`}>
+            <Link to={service.path} className={`group flex h-full items-center justify-between gap-3 py-5 font-semibold text-ink transition-colors duration-200 hover:text-navy sm:px-5 ${i === 0 ? 'lg:pl-0' : ''}`}>
+              {service.name}
+              <span aria-hidden="true" className="h-px w-5 bg-line transition-all duration-200 group-hover:w-8 group-hover:bg-navy" />
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
   </section>
 );
 

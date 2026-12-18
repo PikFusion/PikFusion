@@ -1,248 +1,242 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import Breadcrumbs from './Breadcrumbs';
 import CallToAction from './CallToAction';
+import TechStack from './TechStack';
+import PageHeader from './PageHeader';
 import Button from './ui/Button';
 import Picture from './ui/Picture';
 import { getService } from '../data/services';
-import type { Pair, Service } from '../data/types';
+import type { Offering, Pair, Service } from '../data/types';
 
-const itRoot = '/services/it-services';
+const Section: React.FC<{ tone?: 'white' | 'mist'; children: React.ReactNode; className?: string; id?: string }> = ({ tone = 'white', children, className = '', id }) => (
+  <section id={id} className={`${tone === 'mist' ? 'bg-mist' : 'bg-white'} py-section ${className}`}>
+    <div className="wrap">{children}</div>
+  </section>
+);
 
-/** Capabilities are laid out three ways so that the pages do not all read alike. */
-const Capabilities: React.FC<{ service: Service }> = ({ service }) => {
-  const { h, items } = service.capabilities;
-
-  if (service.path === itRoot) {
-    const children = ['web-development', 'mobile-app-development', 'seo-services', 'digital-marketing', 'cloud-devops', 'custom-software-development']
-      .map((slug) => getService(`${itRoot}/${slug}`)!);
-    return (
-      <section className="bg-white py-section">
-        <div className="wrap">
-          <h2 className="max-w-3xl text-h2">{h}</h2>
-          <ul className="mt-14 grid gap-x-12 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
-            {children.map((child, i) => (
-              <li key={child.path} className={`group relative ${i % 3 === 1 ? 'lg:mt-20' : ''}`}>
-                <div className="zoom slant overflow-hidden">
-                  <Picture name={child.image} alt={child.alt} sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 92vw" className="aspect-[4/3] w-full object-cover" />
-                </div>
-                <h3 className="mt-6 text-h3">{child.name}</h3>
-                <p className="mt-2 text-slate">{child.lead}</p>
-                <Link to={child.path} className="link mt-4 inline-block py-1 after:absolute after:inset-0 after:content-['']">Explore {child.name}</Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-    );
-  }
-
-  if (service.layout === 'columns') {
-    return (
-      <section className="bg-white py-section">
-        <div className="wrap">
-          <h2 className="max-w-3xl text-h2">{h}</h2>
-          <ul className="mt-14 grid gap-x-14 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-            {items.map(([name, text]) => (
-              <li key={name} className="border-t-2 border-ink pt-5">
-                <h3 className="text-h3">{name}</h3>
-                <p className="mt-2 text-slate">{text}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-    );
-  }
-
-  if (service.layout === 'split') {
-    return (
-      <section className="bg-white py-section">
-        <div className="wrap grid gap-x-16 gap-y-12 lg:grid-cols-12">
-          <div className="lg:col-span-4"><h2 className="text-h2 lg:sticky lg:top-32">{h}</h2></div>
-          <ul className="grid gap-x-12 sm:grid-cols-2 lg:col-span-8">
-            {items.map(([name, text]) => (
-              <li key={name} className="border-t border-line py-7">
-                <h3 className="text-h3">{name}</h3>
-                <p className="mt-2 text-slate">{text}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-    );
-  }
-
-  return (
-    <section className="bg-white py-section">
-      <div className="wrap">
-        <h2 className="max-w-3xl text-h2">{h}</h2>
-        <ul className="mt-14 border-t border-line">
-          {items.map(([name, text]) => (
-            <li key={name} className="grid gap-x-16 gap-y-2 border-b border-line py-7 md:grid-cols-12">
-              <h3 className="text-[clamp(1.3rem,1.1rem+0.9vw,2rem)] font-semibold leading-tight tracking-[-0.025em] md:col-span-6">{name}</h3>
-              <p className="text-slate md:col-span-6">{text}</p>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  );
-};
-
-const PairList: React.FC<{ items: Pair[]; className?: string }> = ({ items, className = '' }) => (
-  <ul className={className}>
+const PairGrid: React.FC<{ items: Pair[]; cols?: string }> = ({ items, cols = 'sm:grid-cols-2' }) => (
+  <ul className={`grid gap-x-10 gap-y-9 ${cols}`}>
     {items.map(([title, text]) => (
-      <li key={title}>
+      <li key={title} data-reveal className="border-t border-ink/15 pt-5">
         <h3 className="text-h3">{title}</h3>
-        <p className="mt-2">{text}</p>
+        <p className="mt-2 text-slate">{text}</p>
       </li>
     ))}
   </ul>
 );
 
-const ServicePage: React.FC<{ service: Service }> = ({ service }) => {
-  const dark = service.tone === 'dark';
+/** Sticky in-page navigation for the six IT offerings, with the section in view marked. */
+const OfferingNav: React.FC<{ offerings: Offering[] }> = ({ offerings }) => {
+  const [active, setActive] = useState('');
+  useEffect(() => {
+    const seen = new Map<string, boolean>();
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => seen.set(e.target.id, e.isIntersecting));
+      setActive(offerings.find((o) => seen.get(o.id))?.id ?? '');
+    }, { rootMargin: '-35% 0px -55% 0px' });
+    offerings.forEach((o) => { const el = document.getElementById(o.id); if (el) io.observe(el); });
+    return () => io.disconnect();
+  }, [offerings]);
   return (
-    <>
-      <section className={`relative isolate overflow-hidden ${dark ? 'on-dark bg-ink text-white' : 'bg-mist'}`}>
-        <div className="wrap grid gap-x-12 gap-y-10 pb-16 pt-8 lg:min-h-[38rem] lg:grid-cols-12 lg:pb-0">
-          <div className="lg:col-span-6 lg:pb-20">
-            <Breadcrumbs path={service.path} dark={dark} />
-            <h1 className="enter mt-10 text-h1 lg:mt-16">{service.h1}</h1>
-            <p className={`enter enter-2 mt-6 max-w-xl text-lead ${dark ? 'text-slate-light' : 'text-slate'}`}>{service.lead}</p>
-            <Button to="/contact" className="mt-9">{service.cta.button}</Button>
-          </div>
-          <div className="lg:col-span-6 bleed-r lg:-mt-8">
-            <Picture priority name={service.image} alt={service.alt} sizes="(min-width: 1024px) 52vw, 92vw" className="aspect-[4/3] h-full w-full object-cover lg:aspect-auto lg:[clip-path:polygon(0_0,100%_0,100%_100%,14%_100%)]" />
+    <nav aria-label="IT services on this page" className="sticky top-header z-30 border-b border-line bg-white/95 backdrop-blur-sm">
+      <ul className="wrap flex gap-1 overflow-x-auto py-2 [scrollbar-width:none]">
+        {offerings.map((o) => (
+          <li key={o.id} className="shrink-0">
+            <a
+              href={`#${o.id}`}
+              aria-current={active === o.id ? 'location' : undefined}
+              className="block whitespace-nowrap rounded px-3 py-2.5 text-[0.925rem] font-semibold text-slate transition-colors duration-200 hover:bg-mist hover:text-navy aria-[current=location]:bg-mist aria-[current=location]:text-navy"
+            >
+              {o.name}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+};
+
+const OfferingSection: React.FC<{ offering: Offering; index: number }> = ({ offering, index }) => {
+  const flip = index % 2 === 1;
+  return (
+    <section id={offering.id} className={`${flip ? 'bg-mist' : 'bg-white'} py-section`} aria-labelledby={`${offering.id}-title`}>
+      <div className="wrap grid items-start gap-x-16 gap-y-10 lg:grid-cols-12">
+        <div data-reveal className={`lg:col-span-5 ${flip ? 'lg:order-2 lg:col-start-8' : ''}`}>
+          <div className="photo lg:sticky lg:top-40">
+            <Picture set="section" name={offering.image} alt={offering.alt} sizes="(min-width: 1024px) 38vw, 92vw" className="aspect-[4/3] w-full object-cover" />
           </div>
         </div>
-      </section>
+        <div className={`lg:col-span-7 ${flip ? 'lg:order-1 lg:col-start-1' : ''}`}>
+          <div data-reveal>
+            <h2 id={`${offering.id}-title`} className="text-h2">{offering.name}</h2>
+            <p className="mt-4 text-lead text-ink">{offering.lead}</p>
+            <p className="mt-4 text-slate">{offering.intro}</p>
+          </div>
+          <div data-reveal className="mt-10">
+            <h3 className="font-semibold text-ink">What we deliver</h3>
+            <ul className="mt-4 grid gap-x-8 sm:grid-cols-2">
+              {offering.capabilities.map(([name, text]) => (
+                <li key={name} className="border-t border-line py-4">
+                  <p className="font-semibold">{name}</p>
+                  <p className="mt-1 text-[0.95rem] text-slate">{text}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div data-reveal className="mt-8">
+            <h3 className="font-semibold text-ink">Business benefits</h3>
+            <ul className="mt-4 grid gap-x-8 gap-y-3 sm:grid-cols-2">
+              {offering.benefits.map(([name, text]) => (
+                <li key={name} className="text-[0.95rem] text-slate"><span className="font-semibold text-ink">{name}.</span> {text}</li>
+              ))}
+            </ul>
+          </div>
+          <Button to="/contact" variant="outline" className="mt-10">{offering.cta}</Button>
+        </div>
+      </div>
+    </section>
+  );
+};
 
-      <section className="bg-white py-section">
-        <div className="wrap grid gap-x-16 gap-y-8 lg:grid-cols-12">
-          <h2 className="text-h2 lg:col-span-5">{service.overview.h}</h2>
-          <div className="space-y-6 text-lead text-slate lg:col-span-7">
+const ServicePage: React.FC<{ service: Service }> = ({ service }) => {
+  const offerings = service.offerings;
+  return (
+    <>
+      <PageHeader path={service.path} title={service.h1} lead={service.lead} image={service.image} alt={service.alt}>
+        <Button to="/contact">{service.cta.button}</Button>
+        {offerings && <Button to={`#${offerings[0].id}`} variant="outline">See all six services</Button>}
+      </PageHeader>
+
+      <Section>
+        <div className="grid gap-x-16 gap-y-6 lg:grid-cols-12">
+          <h2 data-reveal className="text-h2 lg:col-span-5">{service.overview.h}</h2>
+          <div data-reveal className="space-y-5 text-lead text-slate lg:col-span-7">
             {service.overview.p.map((p) => <p key={p}>{p}</p>)}
           </div>
         </div>
-      </section>
+      </Section>
 
-      <section className="on-dark bg-ink py-section text-white">
-        <div className="wrap">
-          <h2 className="max-w-3xl text-h2">{service.challenges.h}</h2>
-          <dl className="mt-14 border-t border-white/25">
+      {offerings ? (
+        <>
+          <OfferingNav offerings={offerings} />
+          {offerings.map((o, i) => <OfferingSection key={o.id} offering={o} index={i} />)}
+          <div className="border-t border-line"><TechStack tone={offerings.length % 2 ? 'mist' : 'white'} /></div>
+        </>
+      ) : (
+        <Section tone="mist">
+          <h2 data-reveal className="max-w-3xl text-h2">{service.capabilities.h}</h2>
+          <div className="mt-12"><PairGrid items={service.capabilities.items} cols="sm:grid-cols-2 lg:grid-cols-3" /></div>
+        </Section>
+      )}
+
+      <Section tone={offerings ? 'white' : 'white'}>
+        <div className="grid gap-x-16 gap-y-10 lg:grid-cols-12">
+          <h2 data-reveal className="text-h2 lg:col-span-4">{service.challenges.h}</h2>
+          <dl className="lg:col-span-8">
             {service.challenges.items.map(([problem, response]) => (
-              <div key={problem} className="grid gap-x-16 gap-y-3 border-b border-white/25 py-7 md:grid-cols-2">
+              <div key={problem} data-reveal className="grid gap-x-10 gap-y-2 border-t border-ink/15 py-6 md:grid-cols-2">
                 <dt className="text-h3">{problem}</dt>
-                <dd className="text-slate-light">{response}</dd>
+                <dd className="text-slate">{response}</dd>
               </div>
             ))}
           </dl>
         </div>
-      </section>
-
-      <Capabilities service={service} />
+      </Section>
 
       {service.compare && (
-        <section className="bg-mist py-section">
-          <div className="wrap">
-            <div className="grid gap-x-16 gap-y-6 lg:grid-cols-12">
-              <h2 className="text-h2 lg:col-span-5">{service.compare.h}</h2>
-              <p className="text-lead text-slate lg:col-span-7">{service.compare.intro}</p>
-            </div>
-            <div className="mt-14 grid md:grid-cols-2">
-              {service.compare.columns.map((column, i) => (
-                <div key={column.name} className={`p-8 lg:p-12 ${i === 0 ? 'on-dark bg-navy text-white' : 'bg-white'}`}>
-                  <h3 className="text-h3">{column.name}</h3>
-                  <ul className={`mt-5 space-y-3 ${i === 0 ? 'text-slate-light' : 'text-slate'}`}>
-                    {column.items.map((line) => <li key={line}>{line}</li>)}
-                  </ul>
-                  {column.path && <Link to={column.path} className="link mt-7 inline-block py-1">Explore {getService(column.path)?.name}</Link>}
-                </div>
-              ))}
-            </div>
+        <Section tone="mist">
+          <div className="grid gap-x-16 gap-y-5 lg:grid-cols-12">
+            <h2 data-reveal className="text-h2 lg:col-span-5">{service.compare.h}</h2>
+            <p data-reveal className="text-lead text-slate lg:col-span-7">{service.compare.intro}</p>
           </div>
-        </section>
+          <div className="mt-12 grid gap-6 md:grid-cols-2">
+            {service.compare.columns.map((column) => (
+              <div key={column.name} data-reveal className="rounded border border-line bg-white p-8">
+                <h3 className="text-h3">{column.name}</h3>
+                <ul className="mt-4 space-y-2.5 text-slate">
+                  {column.items.map((line) => (
+                    <li key={line} className="flex gap-3"><span aria-hidden="true" className="mt-[0.7em] h-1.5 w-1.5 shrink-0 rounded-full bg-navy" />{line}</li>
+                  ))}
+                </ul>
+                {column.path && <Link to={column.path} className="link mt-6 inline-block">Explore {getService(column.path)?.name}</Link>}
+              </div>
+            ))}
+          </div>
+        </Section>
       )}
 
-      <section className="on-dark bg-navy py-section text-white">
-        <div className="wrap grid gap-x-16 gap-y-12 lg:grid-cols-12">
-          <h2 className="text-h2 lg:col-span-4">{service.benefits.h}</h2>
-          <PairList items={service.benefits.items} className="grid gap-x-12 gap-y-10 text-slate-light sm:grid-cols-2 lg:col-span-8 [&_h3]:text-white" />
-        </div>
-      </section>
+      {!offerings && (
+        <Section>
+          <div className="grid gap-x-16 gap-y-10 lg:grid-cols-12">
+            <h2 data-reveal className="text-h2 lg:col-span-4">{service.benefits.h}</h2>
+            <div className="lg:col-span-8"><PairGrid items={service.benefits.items} /></div>
+          </div>
+        </Section>
+      )}
 
-      <section className="bg-white py-section">
-        <div className="wrap">
-          <h2 className="max-w-3xl text-h2">{service.steps.h}</h2>
-          <ol className="mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
-            {service.steps.items.map(([title, text], i) => (
-              <li key={title}>
-                <span aria-hidden="true" className="block text-6xl font-medium leading-none tracking-tighter text-orchid">{i + 1}</span>
-                <h3 className="mt-6 text-h3">{title}</h3>
-                <p className="mt-2 text-slate">{text}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
+      <Section tone="mist">
+        <h2 data-reveal className="max-w-3xl text-h2">{service.steps.h}</h2>
+        <ol className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+          {service.steps.items.map(([title, text], i) => (
+            <li key={title} data-reveal className="border-t-2 border-navy pt-5">
+              <span className="text-sm font-semibold text-navy">Step {i + 1}</span>
+              <h3 className="mt-2 text-h3">{title}</h3>
+              <p className="mt-2 text-slate">{text}</p>
+            </li>
+          ))}
+        </ol>
+      </Section>
 
-      <section className="bg-mist py-section">
-        <div className="wrap grid gap-x-20 gap-y-16 lg:grid-cols-12">
+      <Section>
+        <div className="grid gap-x-16 gap-y-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <h2 className="text-h2">{service.uses.h}</h2>
-            <PairList items={service.uses.items} className="mt-12 grid gap-x-12 gap-y-9 text-slate sm:grid-cols-2 [&_h3]:text-ink" />
+            <h2 data-reveal className="text-h2">{service.uses.h}</h2>
+            <div className="mt-10"><PairGrid items={service.uses.items} /></div>
           </div>
-          <div className="bg-white p-8 lg:col-span-5 lg:p-12">
-            <h2 className="text-[clamp(1.5rem,1.2rem+1.1vw,2.1rem)] font-semibold leading-tight tracking-[-0.028em]">{service.why.h}</h2>
-            <div className="mt-5 space-y-5 text-slate">{service.why.p.map((p) => <p key={p}>{p}</p>)}</div>
-            {service.path.startsWith(itRoot) ? (
-              <Link to="/portfolio" className="link mt-7 inline-block py-1">See our web portfolio</Link>
-            ) : (
-              <Link to="/about" className="link mt-7 inline-block py-1">About PikFusion</Link>
-            )}
-          </div>
+          <aside data-reveal className="self-start rounded border border-line bg-mist p-8 lg:col-span-5 lg:p-10">
+            <h2 className="text-[1.5rem] font-bold leading-tight tracking-[-0.02em]">{service.why.h}</h2>
+            <div className="mt-4 space-y-4 text-slate">{service.why.p.map((p) => <p key={p}>{p}</p>)}</div>
+            <Link to="/about" className="link mt-6 inline-block">About PikFusion</Link>
+          </aside>
         </div>
-      </section>
+      </Section>
 
-      <section className="bg-white py-section">
-        <div className="wrap grid gap-x-16 gap-y-10 lg:grid-cols-12">
-          <h2 className="text-h2 lg:col-span-4">Frequently asked questions</h2>
-          <div className="border-t border-line lg:col-span-8">
+      <Section tone="mist">
+        <div className="grid gap-x-16 gap-y-8 lg:grid-cols-12">
+          <h2 data-reveal className="text-h2 lg:col-span-4">Frequently asked questions</h2>
+          <div data-reveal className="border-t border-ink/15 lg:col-span-8">
             {service.faqs.map(([question, answer], i) => (
-              <details key={question} open={i === 0} className="group border-b border-line">
-                <summary className="flex items-start justify-between gap-6 py-6">
+              <details key={question} open={i === 0} className="group border-b border-ink/15">
+                <summary className="flex items-start justify-between gap-6 py-5">
                   <h3 className="text-h3">{question}</h3>
-                  <span aria-hidden="true" className="relative mt-2 h-4 w-4 shrink-0 before:absolute before:inset-x-0 before:top-[7px] before:h-0.5 before:bg-orchid after:absolute after:inset-y-0 after:left-[7px] after:w-0.5 after:bg-orchid after:transition-transform group-open:after:scale-y-0" />
+                  <span aria-hidden="true" className="relative mt-1.5 h-4 w-4 shrink-0 before:absolute before:inset-x-0 before:top-[7px] before:h-0.5 before:bg-navy after:absolute after:inset-y-0 after:left-[7px] after:w-0.5 after:bg-navy after:transition-transform after:duration-200 group-open:after:scale-y-0" />
                 </summary>
-                <p className="max-w-2xl pb-7 text-slate">{answer}</p>
+                <p className="max-w-2xl pb-6 text-slate">{answer}</p>
               </details>
             ))}
           </div>
         </div>
-      </section>
+      </Section>
 
-      <section className="border-t border-line bg-white py-section">
-        <div className="wrap">
-          <h2 className="text-h2">Related services</h2>
-          <ul className="mt-12 grid gap-x-12 gap-y-12 md:grid-cols-3">
-            {service.related.map((path) => {
-              const related = getService(path)!;
-              return (
-                <li key={path} className="group relative">
-                  <div className="zoom slant overflow-hidden">
-                    <Picture name={related.image} alt="" sizes="(min-width: 768px) 30vw, 92vw" className="aspect-[16/10] w-full object-cover" />
-                  </div>
-                  <h3 className="mt-5 text-h3">
-                    <Link to={path} className="link after:absolute after:inset-0 after:content-['']">{related.name}</Link>
-                  </h3>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      </section>
+      <Section>
+        <h2 data-reveal className="text-h2">Related services</h2>
+        <ul className="mt-10 grid gap-x-8 gap-y-10 md:grid-cols-3">
+          {service.related.map((path) => {
+            const related = getService(path)!;
+            return (
+              <li key={path} data-reveal className="group relative">
+                <div className="photo">
+                  <Picture name={related.image} alt="" sizes="(min-width: 768px) 30vw, 92vw" className="aspect-[3/2] w-full object-cover" />
+                </div>
+                <h3 className="mt-4 text-h3">
+                  <Link to={path} className="after:absolute after:inset-0 after:content-[''] hover:text-navy">{related.name}</Link>
+                </h3>
+                <p className="mt-1 text-[0.95rem] text-slate">{related.lead}</p>
+              </li>
+            );
+          })}
+        </ul>
+      </Section>
 
       <CallToAction heading={service.cta.h} text={service.cta.p} button={service.cta.button} />
     </>

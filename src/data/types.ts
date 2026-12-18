@@ -1,5 +1,18 @@
 export type Pair = [string, string];
 
+/** One of the six offerings shown as a section of the IT Services page. */
+export interface Offering {
+  id: string;
+  name: string;
+  image: string;
+  alt: string;
+  lead: string;
+  intro: string;
+  capabilities: Pair[];
+  benefits: Pair[];
+  cta: string;
+}
+
 export interface Service {
   path: string;
   name: string;
@@ -9,13 +22,11 @@ export interface Service {
   lead: string;
   image: string;
   alt: string;
-  tone: 'dark' | 'pale';
-  /** Controls how the capabilities section is laid out so pages do not all read alike. */
-  layout: 'rows' | 'columns' | 'split';
   overview: { h: string; p: string[] };
   challenges: { h: string; items: Pair[] };
-  capabilities: { h: string; intro?: string; items: Pair[] };
-  /** Optional side-by-side explanation, used to separate coding from healthcare BPO. */
+  capabilities: { h: string; items: Pair[] };
+  offerings?: Offering[];
+  /** Side-by-side explanation, used to separate medical coding from healthcare BPO. */
   compare?: { h: string; intro: string; columns: { name: string; path?: string; items: string[] }[] };
   benefits: { h: string; items: Pair[] };
   steps: { h: string; items: Pair[] };

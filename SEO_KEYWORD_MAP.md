@@ -8,13 +8,13 @@ No geographic keywords are used, because the markets PikFusion serves have not b
 | --- | --- | --- | --- |
 | `/` | PikFusion (brand) | technology, healthcare and outsourcing services | Navigational |
 | `/services` | IT, healthcare and outsourcing services | AI services | Commercial research |
-| `/services/it-services` | IT services company | IT services for startups and SMEs | Commercial |
-| `/services/it-services/web-development` | web development services | custom website, e-commerce and CMS development | Commercial |
-| `/services/it-services/mobile-app-development` | mobile app development company | Android, iOS, cross-platform apps | Commercial |
-| `/services/it-services/seo-services` | SEO services company | technical, local and e-commerce SEO, SEO audit | Commercial |
-| `/services/it-services/digital-marketing` | digital marketing services | PPC, lead generation, conversion optimization | Commercial |
-| `/services/it-services/cloud-devops` | cloud and DevOps services | cloud migration, CI/CD, infrastructure automation | Commercial |
-| `/services/it-services/custom-software-development` | custom software development services | SaaS, CRM, ERP, API integration | Commercial |
+| `/services/it-services` | IT services company | all six IT offerings below, each an H2 section with its own anchor | Commercial |
+| `/services/it-services#web-development` | web development services | custom website, e-commerce and CMS development | Section of IT Services |
+| `/services/it-services#mobile-app-development` | mobile app development company | Android, iOS, cross-platform apps | Section of IT Services |
+| `/services/it-services#seo-services` | SEO services company | technical, local and e-commerce SEO | Section of IT Services |
+| `/services/it-services#digital-marketing` | digital marketing services | PPC, lead generation | Section of IT Services |
+| `/services/it-services#cloud-devops` | cloud and DevOps services | cloud migration, CI/CD | Section of IT Services |
+| `/services/it-services#custom-software-development` | custom software development services | SaaS, CRM, ERP, APIs | Section of IT Services |
 | `/services/medical-coding` | medical coding services | medical coding outsourcing, ICD-10, HCC, coding audit | Commercial |
 | `/services/healthcare-bpo` | healthcare BPO services | medical billing outsourcing, revenue cycle management services | Commercial |
 | `/services/outsourcing` | business process outsourcing services | customer support, back-office, IT outsourcing | Commercial |
@@ -24,3 +24,5 @@ No geographic keywords are used, because the markets PikFusion serves have not b
 | `/contact` | Contact PikFusion | project enquiry | Transactional |
 
 Titles and descriptions live in `src/data/seo.ts` and in each entry of `src/data/services-*.ts`.
+
+The six IT offerings no longer have their own URLs. The page targets all six terms through its H2 sections, so it competes as one strong page instead of six thin ones.

@@ -20,83 +20,92 @@
 }
 
 @layer base {
-  html { scroll-behavior: smooth; scroll-padding-top: 6rem; -webkit-text-size-adjust: 100%; }
+  html { scroll-behavior: smooth; scroll-padding-top: 6.5rem; -webkit-text-size-adjust: 100%; }
   body { @apply bg-white font-sans text-ink antialiased; font-size: 1.0625rem; line-height: 1.65; }
   h1, h2, h3, h4 { text-wrap: balance; }
   p, li { text-wrap: pretty; }
   img { max-width: 100%; height: auto; }
-  :focus-visible { outline: 3px solid theme('colors.orchid.DEFAULT'); outline-offset: 4px; }
-  .on-dark :focus-visible, .on-dark:focus-visible { outline-color: theme('colors.orchid.light'); }
-  .on-light :focus-visible { outline-color: theme('colors.orchid.DEFAULT'); }
+  :focus-visible { outline: 2px solid theme('colors.orchid.DEFAULT'); outline-offset: 3px; border-radius: 2px; }
+  .on-dark :focus-visible { outline-color: theme('colors.orchid.light'); }
 }
 
 @layer components {
   .wrap { @apply mx-auto w-full max-w-page px-gutter; }
 
-  /* The slanted end of the "F" in the PikFusion mark, used on buttons and images. */
+  /* Buttons: one height, one radius, three variants. */
   .btn {
-    @apply relative isolate inline-flex min-h-[3.25rem] items-center py-3 pl-6 pr-10 text-base font-semibold text-white;
-    letter-spacing: -0.01em;
+    @apply inline-flex min-h-[3rem] items-center justify-center rounded border border-navy bg-navy px-6 text-[0.975rem] font-semibold text-white;
+    transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease;
   }
-  .btn::before {
-    content: '';
-    @apply absolute inset-0 -z-10 bg-orchid;
-    clip-path: polygon(0 0, calc(100% - 1.35rem) 0, 100% 100%, 0 100%);
-    transition: background-color 200ms ease, clip-path 320ms cubic-bezier(0.2, 0.7, 0.2, 1);
-  }
-  .btn:hover::before { @apply bg-orchid-deep; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
-  .btn-light { @apply text-ink; }
-  .btn-light::before { @apply bg-white; }
-  .btn-light:hover::before { @apply bg-mist; }
-  .btn[disabled] { @apply cursor-not-allowed; }
-  .btn[disabled]::before { @apply bg-slate; }
+  .btn:hover { @apply border-navy-deep bg-navy-deep; }
+  .btn-outline { @apply bg-transparent text-navy; }
+  .btn-outline:hover { @apply border-navy bg-navy text-white; }
+  .btn-light { @apply border-white bg-white text-navy; }
+  .btn-light:hover { @apply border-mist bg-mist text-navy; }
+  .btn-outline-light { @apply border-white/60 bg-transparent text-white; }
+  .btn-outline-light:hover { @apply border-white bg-white text-navy; }
+  .btn[disabled] { @apply cursor-not-allowed border-slate bg-slate opacity-80; }
 
+  /* Text link used for "Explore" actions. */
   .link {
-    @apply font-semibold;
+    @apply font-semibold text-navy;
     text-decoration: underline;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 0.35em;
-    text-decoration-color: theme('colors.orchid.DEFAULT');
-    transition: text-underline-offset 200ms ease, text-decoration-color 200ms ease;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
+    text-decoration-color: theme('colors.line');
+    transition: text-decoration-color 200ms ease, color 200ms ease;
   }
-  .link:hover, .group:hover .link { text-underline-offset: 0.55em; }
+  .link:hover, .group:hover .link { text-decoration-color: currentColor; }
+  .on-dark .link { @apply text-white; text-decoration-color: rgb(255 255 255 / 0.4); }
 
-  .slant { clip-path: polygon(0 0, 91% 0, 100% 100%, 0 100%); }
-  /* Run an image to the screen edge, including on screens wider than the page container. */
-  @media (min-width: 1024px) {
-    .bleed-r { margin-right: calc(-1 * (theme('spacing.gutter') + max(0px, (100vw - theme('maxWidth.page')) / 2))); }
-    .bleed-l { margin-left: calc(-1 * (theme('spacing.gutter') + max(0px, (100vw - theme('maxWidth.page')) / 2))); }
-  }
-
-  .zoom img { transition: transform 900ms cubic-bezier(0.2, 0.7, 0.2, 1); }
-  .group:hover .zoom img, .group:focus-within .zoom img { transform: scale(1.035); }
+  .photo { @apply overflow-hidden rounded bg-line; }
+  .photo img { transition: transform 400ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .group:hover .photo img, .group:focus-within .photo img { transform: scale(1.03); }
 
   .field {
-    @apply block w-full rounded-none border-0 border-b-2 border-[#76839C] bg-mist px-4 py-3 text-ink;
+    @apply block w-full rounded border border-[#8A97AD] bg-white px-4 py-3 text-ink;
     font-size: 1.0625rem;
-    min-height: 3.25rem;
+    min-height: 3rem;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
   }
-  .field::placeholder { color: #5A6781; }
-  .field:focus { @apply border-orchid outline-none; box-shadow: inset 0 0 0 2px theme('colors.orchid.DEFAULT'); }
+  .field::placeholder { color: #66748C; }
+  .field:focus { @apply border-navy outline-none; box-shadow: 0 0 0 3px rgb(23 53 103 / 0.18); }
   .field[aria-invalid='true'] { border-color: #B3261E; }
 
   .legal h2 { @apply mb-4 text-h3; }
   .legal h3 { @apply mb-3 mt-6 text-lg font-semibold; }
-  .legal ul { @apply my-4 list-disc space-y-2 pl-6 marker:text-orchid; }
+  .legal ul { @apply my-4 list-disc space-y-2 pl-6 marker:text-navy; }
   .legal p + p { @apply mt-4; }
   .legal section { @apply border-t border-line pt-8; scroll-margin-top: 7rem; }
 }
 
-/* Motion: one text entrance on load, and one image wipe as pictures enter the view. */
+/* Motion. Content below the first screen fades up once as it arrives (see src/lib/reveal.ts). */
 @media (prefers-reduced-motion: no-preference) {
-  .enter { animation: enter 800ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-  .enter-2 { animation-delay: 90ms; }
-  @keyframes enter { from { transform: translateY(1.25rem); } to { transform: none; } }
-
-  @supports (animation-timeline: view()) {
-    .wipe { animation: wipe linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
-    @keyframes wipe { from { transform: translateY(2.5rem); } to { transform: none; } }
-  }
+  .enter { animation: enter 500ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .enter-2 { animation-delay: 80ms; }
+  .enter-3 { animation-delay: 160ms; }
+  @keyframes enter { from { transform: translateY(14px); } to { transform: none; } }
+  .reveal-pending { opacity: 0; transform: translateY(18px); }
+  /* Route lines draw once when the map arrives. */
+  .reveal-in { transition: opacity 550ms cubic-bezier(0.2, 0.7, 0.2, 1), transform 550ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+}
+/* Home diagram: charges run from each service to the core and spark on arrival; the core flickers as each lands. */
+.hub-bolt, .hub-trail, .hub-spark { animation-duration: 3.72s; animation-iteration-count: infinite; animation-fill-mode: both; }
+.hub-bolt { stroke-dasharray: 9 200; stroke-dashoffset: 9; animation-name: hub-bolt; animation-timing-function: cubic-bezier(0.55, 0, 0.9, 0.6); }
+.hub-trail { stroke-dasharray: 26 200; stroke-dashoffset: 26; animation-name: hub-trail; animation-timing-function: cubic-bezier(0.55, 0, 0.9, 0.6); }
+.hub-spark { opacity: 0; transform-box: fill-box; transform-origin: center; animation-name: hub-spark; animation-timing-function: linear; }
+@keyframes hub-bolt { 0% { stroke-dashoffset: 9; } 32%, 100% { stroke-dashoffset: -100; } }
+@keyframes hub-trail { 0% { stroke-dashoffset: 26; opacity: 1; } 32% { stroke-dashoffset: -80; opacity: 0.6; } 40%, 100% { stroke-dashoffset: -100; opacity: 0; } }
+@keyframes hub-spark { 0%, 29% { opacity: 0; transform: scale(0.3); } 32% { opacity: 1; transform: scale(1.5); } 34.5% { opacity: 0.3; transform: scale(0.8); } 37% { opacity: 0.95; transform: scale(1.15); } 46%, 100% { opacity: 0; transform: scale(0.4); } }
+.hub-heart, .hub-pulse { transform-box: fill-box; transform-origin: center; animation-duration: 0.62s; animation-iteration-count: infinite; animation-delay: 1.19s; }
+.hub-heart { animation-name: hub-heart; animation-timing-function: ease-out; }
+.hub-pulse { animation-name: hub-pulse; animation-timing-function: ease-out; }
+.hub-traces path { stroke-dasharray: 22 100; animation: hub-traces 0.62s linear 1.19s infinite; }
+@keyframes hub-heart { 0% { transform: scale(1.35); opacity: 1; } 14% { transform: scale(0.95); opacity: 0.7; } 24% { transform: scale(1.15); opacity: 1; } 100% { transform: scale(1); opacity: 0.85; } }
+@keyframes hub-pulse { 0% { transform: scale(0.8); opacity: 0.9; } 100% { transform: scale(2.1); opacity: 0; } }
+@keyframes hub-traces { 0% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: -100; opacity: 0.15; } }
+@media (prefers-reduced-motion: reduce) {
+  .hub-bolt, .hub-trail, .hub-spark, .hub-traces { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

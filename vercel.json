@@ -6,19 +6,90 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/knowledge-base/ecommerce", "destination": "/services/it-services/web-development", "permanent": true },
-    { "source": "/knowledge-base/restaurant", "destination": "/services/it-services/custom-software-development", "permanent": true }
+    {
+      "source": "/portfolio",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/knowledge-base/ecommerce",
+      "destination": "/services/it-services#web-development",
+      "permanent": true
+    },
+    {
+      "source": "/knowledge-base/restaurant",
+      "destination": "/services/it-services#custom-software-development",
+      "permanent": true
+    },
+    {
+      "source": "/services/it-services/web-development",
+      "destination": "/services/it-services#web-development",
+      "permanent": true
+    },
+    {
+      "source": "/services/it-services/mobile-app-development",
+      "destination": "/services/it-services#mobile-app-development",
+      "permanent": true
+    },
+    {
+      "source": "/services/it-services/seo-services",
+      "destination": "/services/it-services#seo-services",
+      "permanent": true
+    },
+    {
+      "source": "/services/it-services/digital-marketing",
+      "destination": "/services/it-services#digital-marketing",
+      "permanent": true
+    },
+    {
+      "source": "/services/it-services/cloud-devops",
+      "destination": "/services/it-services#cloud-devops",
+      "permanent": true
+    },
+    {
+      "source": "/services/it-services/custom-software-development",
+      "destination": "/services/it-services#custom-software-development",
+      "permanent": true
+    }
   ],
   "headers": [
-    { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
-    { "source": "/(img|fonts)/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000, stale-while-revalidate=86400" }] },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(img|fonts)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000, stale-while-revalidate=86400"
+        }
+      ]
+    },
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        }
       ]
     }
   ]

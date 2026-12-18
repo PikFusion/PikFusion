@@ -102,7 +102,7 @@ const Contact: React.FC<{ as?: 'h1' | 'h2' }> = ({ as: Heading = 'h2' }) => {
 
   return (
     <section id="contact" className="bg-white">
-      <div className={`wrap ${page ? 'pb-section pt-16 lg:pt-24' : 'py-section'}`}>
+      <div className={`wrap ${page ? 'pb-section pt-12 lg:pt-16' : 'py-section'}`}>
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
           <Heading className={`lg:col-span-7 ${page ? 'text-h1' : 'text-h2'}`}>Let&rsquo;s Build Your Next Digital Solution</Heading>
           <p className="text-slate lg:col-span-5 lg:pl-10">
@@ -123,13 +123,13 @@ const Contact: React.FC<{ as?: 'h1' | 'h2' }> = ({ as: Heading = 'h2' }) => {
               <div className="border-b border-line py-5">
                 <dt className="font-semibold">Email Our Team</dt>
                 {company.emails.map((email) => (
-                  <dd key={email}><a href={`mailto:${email}`} className="inline-block break-all py-1 text-slate underline decoration-line underline-offset-4 hover:text-orchid-deep">{email}</a></dd>
+                  <dd key={email}><a href={`mailto:${email}`} className="inline-block break-all py-1 text-slate underline decoration-line underline-offset-4 hover:text-navy">{email}</a></dd>
                 ))}
               </div>
               <div className="border-b border-line py-5">
                 <dt className="font-semibold">Speak With Us</dt>
                 {company.phones.map((phone) => (
-                  <dd key={phone.href}><a href={phone.href} className="inline-block py-1 text-slate underline decoration-line underline-offset-4 hover:text-orchid-deep">{phone.label}</a></dd>
+                  <dd key={phone.href}><a href={phone.href} className="inline-block py-1 text-slate underline decoration-line underline-offset-4 hover:text-navy">{phone.label}</a></dd>
                 ))}
               </div>
               <div className="border-b border-line py-5">
@@ -145,12 +145,12 @@ const Contact: React.FC<{ as?: 'h1' | 'h2' }> = ({ as: Heading = 'h2' }) => {
 
           <div className="lg:col-span-8">
             {status === 'sent' ? (
-              <div className="bg-mist p-8 lg:p-12">
+              <div className="rounded border border-line bg-mist p-8 lg:p-12">
                 <h3 ref={sentRef} tabIndex={-1} className="text-h3 outline-none">Thank You for Contacting PikFusion</h3>
                 <p className="mt-4 max-w-xl text-slate">
                   Your project enquiry has been received. Our team will review your requirements and get back to you as soon as possible.
                 </p>
-                <button type="button" onClick={() => setStatus('idle')} className="link mt-6 py-1">Send another message</button>
+                <button type="button" onClick={() => setStatus('idle')} className="link mt-6">Send another message</button>
               </div>
             ) : (
               <form ref={formRef} onSubmit={onSubmit} noValidate aria-labelledby="contact-form-title">

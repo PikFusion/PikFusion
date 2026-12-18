@@ -9,7 +9,7 @@ const pageLoader: Record<string, () => Promise<unknown>> = {
   '/': loaders.home,
   '/about': loaders.about,
   '/services': loaders.services,
-  '/portfolio': loaders.portfolio,
+  '/industries': loaders.industries,
   '/contact': loaders.contact,
   '/privacy-policy': loaders.privacy,
   '/terms-and-conditions': loaders.terms,
